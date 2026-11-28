@@ -1,41 +1,473 @@
 <!doctype html>
-<html lang="en" data-theme="academic">
+<html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SpikeMamba · MICCAI 2026</title>
-  <meta name="description" content="SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling. MICCAI 2026. Paper, code, poster, interactive results, and vector figures.">
-  <meta name="theme-color" content="#ffffff"><meta property="og:title" content="SpikeMamba · MICCAI 2026"><meta property="og:description" content="From dense state updates to sparse, spike-driven computation for biomedical sequences."><meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin data-theme-font>
-  <link rel="stylesheet" href="../../assets/styles.css"><script src="../../assets/site.js" defer></script><script src="../../assets/results.js" defer></script>
-  <link rel="stylesheet" href="../../assets/themes.css"><script src="../../assets/theme.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>SpikeMamba · MICCAI 2026 | Si Yong Lee</title>
+  <meta name="description" content="SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling (MICCAI 2026). Architecture, mathematical formulation, and interactive 5-dataset ECG/EEG results.">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta property="og:title" content="SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling (MICCAI 2026)">
+  <meta property="og:description" content="Event-triggered selective state space recurrence using LIF neurons and state-dependent gating across five ECG and EEG benchmarks.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/editorial-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/editorial-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/site.js" defer></script>
+  <script src="../../assets/spikemamba-charts.js" defer></script>
 </head>
 <body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="nav-wrap"><a class="brand" href="../../" aria-label="Back to Si Yong Lee's homepage"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 19h7l4-12 6 22 4-15 3 5h4"/></svg><span>Si Yong Lee<span class="brand-dot">.</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button><nav id="main-nav" aria-label="Project navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a><a class="nav-cv" href="../../">Homepage ↗</a></nav></div></header>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <svg class="scroll-progress-svg" viewBox="0 0 1000 3" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="progress-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#991B1B"/>
+          <stop offset="55%" stop-color="#1E3A5F"/>
+          <stop offset="100%" stop-color="#0F6E58"/>
+        </linearGradient>
+      </defs>
+      <rect id="scroll-progress-bar" x="0" y="0" width="0" height="3" fill="url(#progress-grad)"/>
+    </svg>
+    <div class="nav-wrap">
+      <a class="brand" href="../../">
+        <span>Si Yong Lee</span>
+        <span class="brand-affiliation">SpikeMamba · MICCAI 2026</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu <span aria-hidden="true">▾</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Project navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#results">Benchmark Results</a>
+        <a href="#sparsity">Sparsity &amp; Energy</a>
+        <a href="#citation">Citation</a>
+        <a class="nav-pill" href="../../">← Homepage</a>
+      </nav>
+    </div>
+  </header>
+
   <main id="main">
-    <section class="project-hero container" aria-labelledby="project-title"><a class="back-link" href="../../#research">← All research</a><p class="eyebrow conference-badge">MICCAI 2026 <span>·</span> Strasbourg, France</p><h1 id="project-title">Spike<span>Mamba</span></h1><p class="project-subtitle">Spike-Driven State Space Models for<br class="desktop-break"> Energy-Efficient Biomedical Sequence Modeling</p><p class="project-authors"><a href="../../">Si Yong Lee<sup>1</sup></a><span>Ryangjin Lee<sup>1</sup></span><span>Hawon Park<sup>1</sup></span><span>Yoora Kim<sup>1</sup></span><span>Byungkon Kang<sup>2</sup></span><span>Yoon Seok Yang<sup>2</sup></span></p><p class="affiliations"><span><sup>1</sup> Stony Brook University</span><span><sup>2</sup> The State University of New York Korea</span></p><div class="actions centered"><a class="button primary" href="https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/Brain-Inspired-Computing-Lab/SpikeMamba" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="button secondary" href="../../assets/documents/SpikeMamba-poster.pdf" target="_blank" rel="noopener">Poster <span aria-hidden="true">↗</span></a></div></section>
+    <!-- ==================== PAPER HEADER ==================== -->
+    <section class="paper-header container-wide reveal" aria-labelledby="paper-title">
+      <a class="breadcrumb-link" href="../../#publications">← Back to Si Yong Lee’s Publications</a>
+      <div>
+        <span class="paper-venue-banner">MICCAI 2026 · 29th International Conference on Medical Image Computing and Computer Assisted Intervention · Strasbourg, France</span>
+      </div>
 
-    <section class="project-intro container" id="overview" aria-labelledby="overview-title"><div class="project-thesis"><p class="eyebrow">The core idea</p><h2 id="overview-title">Let the signal decide<br><em>when to compute.</em></h2><p>SpikeMamba maps selective state space dynamics onto spiking neurons. Sparse binary events carry information, while a state-dependent gate suppresses updates during inactive segments.</p></div><div class="overview-stats"><div><strong>5</strong><span>Biomedical benchmarks<br>across ECG and EEG</span></div><div><strong>~75K</strong><span>Parameters in the<br>Tiny configuration</span></div><div><strong>12–16<span>%</span></strong><span>Firing rates reported on<br>PTB, PTB-XL, and ADFTD</span></div></div></section>
+      <h1 id="paper-title">SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling</h1>
 
-    <section class="section container" id="method" aria-labelledby="method-title"><div class="section-heading"><div><p class="eyebrow section-index">01 / Method</p><h2 id="method-title">A state space model.<br><em>A spiking core.</em></h2></div><p class="section-note">Continuous inputs. Binary events.<br>Selective recurrent updates.</p></div><figure class="paper-figure"><button class="figure-open" data-zoom="../../assets/figures/spikemamba-architecture.svg" data-caption="SpikeMamba architecture. A temporal spike encoder and depthwise convolution feed LIF dynamics and a state-dependent gate. Residual layers lead to a mean-pooled classification head." aria-label="Enlarge the SpikeMamba architecture"><img src="../../assets/figures/spikemamba-architecture.svg" width="748" height="389" alt="Original architecture figure: stacked SpikeMamba layers, temporal spike encoding, LIF dynamics, state-dependent gating, and a linear output head."><span class="zoom-hint">Enlarge figure ↗</span></button><figcaption><span class="figure-number">FIGURE 01</span><span>The SpikeMamba architecture. A spiking recurrent core sits within residual layers. The input projection and classifier retain continuous arithmetic.</span><a href="../../assets/figures/spikemamba-architecture.svg" download>SVG ↓</a></figcaption></figure><div class="method-steps"><article><span class="step-number">01</span><h3>Encode the signal</h3><p>A linear projection, batch normalization, and SiLU prepare continuous biomedical signals. Depthwise convolution mixes local temporal information.</p></article><article><span class="step-number">02</span><h3>Update through spikes</h3><p>Leaky Integrate-and-Fire dynamics maintain a membrane state and emit binary spikes. Downstream spike-weight products become conditional accumulations.</p></article><article><span class="step-number">03</span><h3>Gate inactive steps</h3><p>A state-dependent gate uses firing activity and membrane-potential variance to determine whether to update or preserve the state.</p></article></div><div class="equation-strip"><span class="eyebrow">Energy accounting</span><p>E = E<sub>MAC</sub> · FL<sub>Input+MLP</sub> + E<sub>AC</sub> · R<sub>eff</sub> · FL<sub>Spike</sub></p><span>R<sub>eff</sub> = firing rate × gate activation ratio</span></div></section>
+      <div class="paper-authors-row">
+        <a href="../../">Si Yong Lee<sup>1</sup></a>
+        <span>Ryangjin Lee<sup>1</sup></span>
+        <span>Hawon Park<sup>1</sup></span>
+        <span>Yoora Kim<sup>1</sup></span>
+        <span>Byungkon Kang<sup>2</sup></span>
+        <span>Yoon Seok Yang<sup>2</sup></span>
+      </div>
 
-    <section class="results-section" id="results" aria-labelledby="results-title"><div class="container section"><div class="section-heading"><div><p class="eyebrow section-index">02 / Results</p><h2 id="results-title">Explore the <em>trade-off.</em></h2></div><p class="section-note">Accuracy and estimated energy,<br>across five biomedical datasets.</p></div><div class="dataset-controls" role="group" aria-label="Select a benchmark dataset"><button class="active" data-dataset="ptb" aria-pressed="true">PTB <span>ECG</span></button><button data-dataset="ptbxl" aria-pressed="false">PTB-XL <span>ECG</span></button><button data-dataset="adftd" aria-pressed="false">ADFTD <span>EEG</span></button><button data-dataset="chbmit" aria-pressed="false">CHB-MIT <span>EEG</span></button><button data-dataset="mitbih" aria-pressed="false">MIT-BIH <span>ECG</span></button></div><div class="results-layout"><div class="chart-panel"><div class="chart-heading"><h3>Accuracy vs. estimated energy</h3><span>Higher &amp; further left is better ↖</span></div><div id="results-chart" class="results-chart" role="img" aria-label="PTB accuracy versus estimated energy chart. Exact data are available in the results table below."></div><div class="chart-legend"><span><i class="legend-dot spike"></i> SpikeMamba</span><span><i class="legend-dot baseline"></i> Baselines</span><span>Energy axis: logarithmic</span></div></div><aside class="result-insight" aria-live="polite"><p class="eyebrow" id="insight-label">PTB · SpikeMamba-L</p><p class="insight-number" id="insight-accuracy">91.72<span>%</span></p><p class="insight-description">classification accuracy</p><div class="insight-pair"><div><strong id="insight-f1">94.00%</strong><span>F1 score</span></div><div><strong id="insight-energy">322.91</strong><span>estimated mJ</span></div></div><p class="insight-comparison" id="insight-comparison">23.4× lower estimated energy than Medformer, with +8.22 percentage points in accuracy.</p><p class="insight-hint">Select a model below to inspect its results.</p><div class="model-selector" id="model-selector" role="group" aria-label="Select a model"></div></aside></div><p class="protocol-note" id="protocol-note"><strong>Evaluation:</strong> PTB · 2-class ECG classification · subject-independent protocol.</p><details class="results-details" open><summary>Exact values <span>Accuracy, F1, AUROC &amp; estimated energy</span></summary><div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable benchmark results"><table id="results-table"><caption id="results-caption">PTB results · Paper, Table 2</caption><thead><tr><th scope="col">Model</th><th scope="col">Accuracy (%)</th><th scope="col">F1 (%)</th><th scope="col">AUROC (%)</th><th scope="col">Energy (mJ)</th></tr></thead><tbody><tr><th scope="row">iTransformer</th><td>83.89</td><td>79.06</td><td>91.18</td><td>51.51</td></tr><tr><th scope="row">MTST</th><td>76.59</td><td>67.38</td><td>86.86</td><td>8803.84</td></tr><tr><th scope="row">Reformer</th><td>77.96</td><td>69.65</td><td>91.13</td><td>3866.06</td></tr><tr><th scope="row">Medformer</th><td>83.50</td><td>79.18</td><td>92.81</td><td>7564.93</td></tr><tr class="spike-row"><th scope="row">SpikeMamba-L</th><td>91.72</td><td>94.00</td><td>94.92</td><td>322.91</td></tr><tr class="spike-row"><th scope="row">SpikeMamba-M</th><td>89.00</td><td>92.27</td><td>92.73</td><td>46.78</td></tr><tr class="spike-row"><th scope="row">SpikeMamba-T</th><td>80.34</td><td>86.72</td><td>84.35</td><td>4.69</td></tr></tbody></table></div></details><p class="energy-note"><strong>Reading these results.</strong> Energy values are analytical estimates under a 45 nm CMOS operation model (MAC: 4.6 pJ, AC: 0.9 pJ), not on-chip measurements. PTB, PTB-XL, and ADFTD use subject-independent evaluation. CHB-MIT and MIT-BIH use segment-level random 6:2:2 splits. Values are transcribed from Tables 2–3 of the paper.</p><noscript><p>Enable JavaScript to switch datasets and explore the chart. The PTB table is available above. The paper contains results for all five benchmarks.</p></noscript></div></section>
+      <div class="paper-affiliations">
+        <span><sup>1</sup> Department of Computer Science, Stony Brook University, Stony Brook, NY, USA</span>
+        <span><sup>2</sup> Department of Computer Science, The State University of New York Korea, Incheon, Republic of Korea</span>
+      </div>
 
-    <section class="section container" aria-labelledby="evaluation-title"><div class="section-heading"><div><p class="eyebrow section-index">03 / Evaluation</p><h2 id="evaluation-title">From biosignals<br><em>to benchmarks.</em></h2></div><p class="section-note">Three model scales.<br>Two biomedical signal modalities.</p></div><figure class="paper-figure"><button class="figure-open" data-zoom="../../assets/figures/spikemamba-pipeline.svg" data-caption="Experimental pipeline: five ECG and EEG benchmarks, three model scales, operation profiling, and theoretical energy analysis at 45 nm CMOS." aria-label="Enlarge the experimental pipeline"><img src="../../assets/figures/spikemamba-pipeline.svg" width="1500" height="574" alt="Experimental pipeline linking ADFTD and CHB-MIT EEG and PTB, PTB-XL, MIT-BIH ECG to three model sizes and evaluation metrics." loading="lazy"><span class="zoom-hint">Enlarge figure ↗</span></button><figcaption><span class="figure-number">FIGURE 02</span><span>Five biomedical benchmarks, three model scales, and a shared operation-based energy analysis.</span><a href="../../assets/figures/spikemamba-pipeline.svg" download>SVG ↓</a></figcaption></figure><div class="scale-grid"><div><span class="eyebrow">Tiny</span><h3>~75K <span>parameters</span></h3><p>4 layers · 64 hidden dimensions</p></div><div><span class="eyebrow">Medium</span><h3>~1.1M <span>parameters</span></h3><p>4 layers · 256 hidden dimensions</p></div><div><span class="eyebrow">Large</span><h3>~8.6M <span>parameters</span></h3><p>8 layers · 512 hidden dimensions</p></div></div></section>
+      <div class="paper-actions">
+        <a class="btn btn-crimson" href="https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf" target="_blank" rel="noopener noreferrer">Read Paper (MICCAI PDF) ↗</a>
+        <a class="btn btn-primary" href="https://github.com/Brain-Inspired-Computing-Lab/SpikeMamba" target="_blank" rel="noopener noreferrer">Source Code (GitHub) ↗</a>
+        <a class="btn" href="../../assets/documents/SpikeMamba-poster.pdf" target="_blank" rel="noopener noreferrer">Conference Poster (PDF) ↗</a>
+        <a class="btn" href="#citation">BibTeX Citation ↓</a>
+      </div>
 
-    <section class="citation-section container section" id="citation" aria-labelledby="citation-title"><div><p class="eyebrow section-index">04 / Reference</p><h2 id="citation-title">Build on <em>this work.</em></h2><p>If you find SpikeMamba useful in your research,<br>please consider citing the paper.</p><div class="paper-links"><a href="https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/Brain-Inspired-Computing-Lab/SpikeMamba" target="_blank" rel="noopener">GitHub ↗</a><a href="../../assets/documents/SpikeMamba.bib" download>BibTeX ↓</a></div></div><div class="citation-box"><div class="citation-toolbar"><span>BibTeX</span><button class="copy-button" data-copy-target="bibtex">Copy citation ⧉</button><span class="copy-feedback" role="status" aria-live="polite"></span></div><pre><code id="bibtex">@inproceedings{lee2026spikemamba,
-  title = {SpikeMamba: Spike-Driven State Space Models
-    for Energy-Efficient Biomedical Sequence Modeling},
-  author = {Lee, Si Yong and Lee, Ryangjin and
-    Park, Hawon and Kim, Yoora and Kang, Byungkon
-    and Yang, Yoon Seok},
-  booktitle = {Medical Image Computing and
-    Computer Assisted Intervention -- MICCAI 2026},
-  year = {2026}
-}</code></pre></div></section>
-    <div class="project-bottom container"><a href="../../#research">← Back to all research</a><a href="mailto:siyong.lee@stonybrook.edu">Questions about SpikeMamba? Get in touch ↗</a></div>
+      <div class="metrics-strip reveal reveal-delay-1" aria-label="Headline experimental highlights">
+        <div class="metric-tile">
+          <p class="metric-value" data-count-to="31.6" data-decimals="1" data-suffix="×">31.6×</p>
+          <p class="metric-label">Lower Energy on PTB-XL</p>
+          <p class="metric-desc">260.41 mJ (SpikeMamba-L) vs. 8,225.97 mJ (Medformer) at higher 5-class ECG accuracy (74.16%).</p>
+        </div>
+        <div class="metric-tile">
+          <p class="metric-value">12.4–15.9%</p>
+          <p class="metric-label">Measured Firing Rate</p>
+          <p class="metric-desc">Empirically measured test-set spike sparsity across ADFTD, PTB, and PTB-XL benchmarks.</p>
+        </div>
+        <div class="metric-tile">
+          <p class="metric-value">96.2–99.7%</p>
+          <p class="metric-label">Operations Converted to ACs</p>
+          <p class="metric-desc">Replaces 4.6 pJ floating-point MACs with sparse 0.9 pJ accumulations across the recurrent backbone.</p>
+        </div>
+        <div class="metric-tile">
+          <p class="metric-value" data-count-to="89.15" data-decimals="2" data-suffix="%">89.15%</p>
+          <p class="metric-label">CHB-MIT Seizure Sensitivity</p>
+          <p class="metric-desc">+29.20 pp sensitivity gain over Medformer (59.95%) on 969-hour continuous EEG at 12.2× lower energy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABSTRACT & MOTIVATION ==================== -->
+    <section class="content-section container-wide reveal" id="abstract" aria-labelledby="abstract-heading">
+      <div class="section-header">
+        <h2 id="abstract-heading">Abstract &amp; Problem Formulation</h2>
+      </div>
+
+      <div class="prose-grid">
+        <div class="prose-block">
+          <p>
+            Mamba-based State Space Models (SSMs) achieve linear-time <span class="math"><span class="rm">O</span>(<i>N</i>)</span> sequence modeling with respect to sequence length, overcoming the quadratic scaling of self-attention. However, standard selective scans still execute <strong>dense floating-point multiply–accumulate (MAC) operations at every timestep</strong>, even across quiet, low-information intervals such as isoelectric ECG baselines or background EEG segments. For continuous wearable or implantable monitoring, this arithmetic density directly limits battery life and on-device deployment.
+          </p>
+          <p>
+            <strong>SpikeMamba</strong> reformulates selective state space dynamics directly within the spike domain, turning the recurrent update itself into an <strong>event-triggered state transition</strong>. Recurrent state evolution is instantiated via Leaky Integrate-and-Fire (LIF) membrane dynamics with learnable per-channel leak coefficients, converting downstream spike-weight multiplications into conditional binary accumulations (ACs). A lightweight <strong>State-Dependent Gate</strong> monitors instantaneous firing rate and membrane-potential variance to freeze neuron states and skip computation during inactive intervals.
+          </p>
+        </div>
+
+        <aside class="contributions-box" aria-label="Primary technical contributions">
+          <h3>Primary Contributions</h3>
+          <ol class="contributions-list">
+            <li>
+              <strong>Spike-Domain Selective SSM:</strong> Expresses selective state transitions through sparse binary representations in a single forward pass (<span class="math"><i>T</i> = 1</span>), eliminating multi-timestep SNN simulation overhead.
+            </li>
+            <li>
+              <strong>LIF Selective Recurrence:</strong> Maps Mamba’s discretized decay <span class="math"><span class="mbar"><i>A</i></span></span> and input injection <span class="math"><span class="mbar"><i>B</i></span></span> onto learnable per-neuron LIF leak <span class="math"><i>α</i></span> and depthwise-mixed input current <span class="math"><i>I</i><sub><i>t</i></sub></span>, converting MACs (4.6 pJ) into sparse ACs (0.9 pJ).
+            </li>
+            <li>
+              <strong>State-Dependent Gating:</strong> Dynamically freezes hidden state updates (<span class="math"><i>g</i><sub><i>t</i></sub> = 0</span>) during temporally inactive segments based on firing rate <span class="math"><span class="mbar"><i>s</i></span><sub><i>t</i></sub></span> and membrane variance <span class="math"><i>σ</i><span class="supsub"><span>2</span><span><i>v</i></span></span>(<i>t</i>)</span>.
+            </li>
+          </ol>
+        </aside>
+      </div>
+
+      <figure class="figure-card">
+        <button class="figure-zoom-btn" type="button" data-zoom="../../assets/figures/ssm-to-spike-comparison.svg" data-caption="Comparison between standard Mamba dense FP32 selective scan (4.6 pJ MACs at every timestep) and SpikeMamba event-driven recurrence (sparse binary spikes with gated state freezing during inactive signal intervals)." aria-label="Enlarge comparison diagram of Dense SSM versus SpikeMamba">
+          <img src="../../assets/figures/ssm-to-spike-comparison.svg" width="1144" height="380" alt="Side-by-side comparison of Dense SSM continuous MAC updates versus SpikeMamba sparse binary spikes and state-dependent gate.">
+          <span class="figure-zoom-badge">Enlarge Figure ⊕</span>
+        </button>
+        <figcaption class="figure-caption">
+          <span><strong>Figure 1 · Dense Selective Scan vs. Spike-Driven Recurrence.</strong> Standard SSMs pay full 4.6 pJ MAC cost at every sample, whereas SpikeMamba concentrates 0.9 pJ accumulate operations around active morphological events and freezes state transitions (<span class="math"><i>g</i><sub><i>t</i></sub> = 0</span>) during baseline intervals.</span>
+          <div class="figure-dl-links">
+            <a href="../../assets/figures/ssm-to-spike-comparison.svg" download>Download SVG ↓</a>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ==================== ARCHITECTURE & METHOD ==================== -->
+    <section class="content-section container-wide reveal" id="architecture" aria-labelledby="arch-heading">
+      <div class="section-header">
+        <h2 id="arch-heading">Architecture &amp; Mathematical Formulation</h2>
+        <p class="section-subtitle">Grounded in end-to-end surrogate gradient training with single-pass (<span class="math"><i>T</i> = 1</span>) execution.</p>
+      </div>
+
+      <figure class="figure-card">
+        <button class="figure-zoom-btn" type="button" data-zoom="../../assets/figures/spikemamba-arch-redesign.svg" data-caption="SpikeMamba architecture. (A) L-layer residual classifier backbone with temporal mean pooling and MLP head. (B) Internal block comprising Temporal Spike Encoder, causal DWConv1d mixing, LIF selective recurrence with soft reset, State-Dependent Gate, and Spike Output Readout. (C) 45 nm CMOS operation profile and evaluated model scales." aria-label="Enlarge SpikeMamba architecture diagram">
+          <img src="../../assets/figures/spikemamba-arch-redesign.svg" width="1198" height="591" alt="Detailed SpikeMamba architecture diagram showing residual backbone, internal spiking block equations, and model scales.">
+          <span class="figure-zoom-badge">Enlarge Figure ⊕</span>
+        </button>
+        <figcaption class="figure-caption">
+          <span><strong>Figure 2 · SpikeMamba Architecture.</strong> An <span class="math"><i>L</i></span>-layer residual backbone wraps a spike-driven recurrent block. Only the boundary input projection, scalar gate, and classifier head use continuous MAC arithmetic (0.29–3.81% of FLOPs), while 96.19–99.71% of operations run in the binary spike pathway.</span>
+          <div class="figure-dl-links">
+            <a href="../../assets/figures/spikemamba-arch-redesign.svg" download>Redesigned SVG ↓</a>
+            <a href="../../assets/figures/spikemamba-architecture.svg" target="_blank" rel="noopener noreferrer">Manuscript Fig. 1 ↗</a>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="method-cards">
+        <article class="method-card">
+          <span class="method-step-tag">Module 01 · Encoder &amp; Mixing</span>
+          <h3>Temporal Spike Encoder <span class="math"><i>ϕ</i><sub><span class="rm">enc</span></sub></span></h3>
+          <p>
+            Projects continuous multichannel input <span class="math"><i>u</i><sub><i>t</i></sub> ∈ <span class="bb">ℝ</span><sup><i>D</i></sup></span> into an expanded representation (<span class="math"><i>D</i><sub><span class="rm">inner</span></sub> = 2<i>D</i></span>) with batch normalization to prevent degenerate all-fire or all-silent regimes, followed by causal depthwise 1D convolution (<span class="math"><i>k</i> = 4</span>) to form input current <span class="math"><i>I</i><sub><i>t</i></sub></span>:
+          </p>
+          <div class="eq-block">
+            <img class="eq-svg" src="../../assets/figures/eq-encoder.svg" alt="z_t = SiLU(BN(W_enc u_t + b_enc)), and I_t = DWConv1d(z_t)">
+          </div>
+        </article>
+
+        <article class="method-card">
+          <span class="method-step-tag">Module 02 · Spiking Recurrence</span>
+          <h3>LIF Selective State Update</h3>
+          <p>
+            Replaces Mamba’s dense recurrence (<span class="math"><i>h</i><sub><i>t</i></sub> = <span class="mbar"><i>A</i></span> ⊙ <i>h</i><sub><i>t</i>−1</sub> + <span class="mbar"><i>B</i></span> ⊙ <i>x</i><sub><i>t</i></sub></span>) with soft-reset LIF dynamics. Learnable per-channel leak <span class="math"><i>α</i> = <span class="rm">exp</span>(−<span class="rm">softplus</span>(<i>θ</i>)) ∈ (0, 1)</span> governs selective memory decay, while Heaviside firing <span class="math">Θ</span> emits binary spikes <span class="math"><i>s</i><sub><i>t</i></sub> ∈ {0, 1}<sup>2<i>D</i></sup></span>:
+          </p>
+          <div class="eq-block">
+            <img class="eq-svg" src="../../assets/figures/eq-lif.svg" alt="v_t = alpha * v_{t-1} * (1 - s_{t-1}) + I_t, s_t = Theta(v_t - V_th), and v_t <- v_t - s_t V_th">
+          </div>
+        </article>
+
+        <article class="method-card">
+          <span class="method-step-tag">Module 03 · Event Gating</span>
+          <h3>State-Dependent Gate <span class="math"><i>g</i><sub><i>t</i></sub></span></h3>
+          <p>
+            Evaluates instantaneous spike firing rate <span class="math"><span class="mbar"><i>s</i></span><sub><i>t</i></sub></span> and membrane potential variance <span class="math"><i>σ</i><span class="supsub"><span>2</span><span><i>v</i></span></span>(<i>t</i>)</span> against a learnable threshold <span class="math"><i>τ</i></span>. When <span class="math"><i>g</i><sub><i>t</i></sub> = 0</span>, the block freezes state (<span class="math"><i>v</i><sub><i>t</i></sub> ← <i>v</i><sub><i>t</i>−1</sub>, <i>s</i><sub><i>t</i></sub> ← 0</span>) and skips downstream readout updates:
+          </p>
+          <div class="eq-block">
+            <img class="eq-svg" src="../../assets/figures/eq-gate.svg" alt="g_t = Theta(sigma(W_g [s_bar_t || sigma_v^2(t)] + b_g) - tau), and y_t = W_out BN(s_t) + b_out">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE BENCHMARK RESULTS ==================== -->
+    <section class="content-section container-wide reveal" id="results" aria-labelledby="results-heading">
+      <div class="section-header">
+        <h2 id="results-heading">Benchmark Evaluation Across Five ECG &amp; EEG Datasets</h2>
+        <p class="section-subtitle">Select any dataset, evaluation metric, or point to compare predictive performance and energy.</p>
+      </div>
+
+      <div class="controls-row">
+        <div class="dataset-tabs" role="group" aria-label="Select biomedical benchmark dataset">
+          <button class="tab-btn active" type="button" data-dataset="ptb" aria-pressed="true">PTB <small>ECG · 2-Cls</small></button>
+          <button class="tab-btn" type="button" data-dataset="ptbxl" aria-pressed="false">PTB-XL <small>ECG · 5-Cls</small></button>
+          <button class="tab-btn" type="button" data-dataset="adftd" aria-pressed="false">ADFTD <small>EEG · 3-Cls</small></button>
+          <button class="tab-btn" type="button" data-dataset="chbmit" aria-pressed="false">CHB-MIT <small>EEG · Seizure</small></button>
+          <button class="tab-btn" type="button" data-dataset="mitbih" aria-pressed="false">MIT-BIH <small>ECG · 5-Cls</small></button>
+        </div>
+
+        <div class="metric-tabs" role="group" aria-label="Select Y-axis evaluation metric">
+          <button class="tab-btn active" type="button" data-metric="acc" aria-pressed="true">Accuracy</button>
+          <button class="tab-btn" type="button" data-metric="f1" aria-pressed="false">F1 Score</button>
+          <button class="tab-btn" type="button" data-metric="auroc" aria-pressed="false">AUROC</button>
+          <button class="tab-btn" type="button" data-metric="sens" aria-pressed="false" hidden>Sensitivity</button>
+        </div>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Predictive Performance vs. Estimated Inference Energy</h3>
+            <span class="chart-direction-hint">↖ Upper-left indicates higher accuracy &amp; lower energy</span>
+          </div>
+          <div id="pareto-chart" class="pareto-svg-wrap"></div>
+          <div class="chart-legend-bar">
+            <span class="legend-item"><i class="legend-swatch spike"></i> SpikeMamba (Tiny / Medium / Large)</span>
+            <span class="legend-item"><i class="legend-line"></i> SpikeMamba Scaling Trajectory</span>
+            <span class="legend-item"><i class="legend-swatch baseline"></i> Dense Transformer Baselines</span>
+          </div>
+        </div>
+
+        <aside class="inspector-card" aria-live="polite">
+          <div>
+            <p class="inspector-eyebrow" id="inspector-title">PTB · SpikeMamba-L</p>
+            <p class="inspector-big-metric" id="inspector-big-value">91.72%</p>
+            <p class="inspector-metric-caption" id="inspector-metric-name">Accuracy (%) · 8.63M parameters</p>
+          </div>
+
+          <div class="inspector-subgrid">
+            <div class="inspector-stat">
+              <strong id="inspector-f1">94.00%</strong>
+              <span>F1 Score</span>
+            </div>
+            <div class="inspector-stat">
+              <strong id="inspector-auroc">94.92%</strong>
+              <span>AUROC</span>
+            </div>
+            <div class="inspector-stat">
+              <strong id="inspector-prec-rec">93.2 / 94.8%</strong>
+              <span>Precision / Recall</span>
+            </div>
+            <div class="inspector-stat">
+              <strong id="inspector-energy">322.91 mJ</strong>
+              <span>Estimated Energy</span>
+            </div>
+          </div>
+
+          <p class="inspector-callout" id="inspector-comparison">
+            Compared with Medformer: 23.4× lower energy (322.91 vs. 7564.93 mJ) with +8.22 pp in Accuracy.
+          </p>
+
+          <div>
+            <p class="model-pills-label">Inspect model configuration:</p>
+            <div id="model-pills" class="model-pills" role="group" aria-label="Select model"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Full Always-Visible Quantitative Table -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3 id="table-title">PTB Quantitative Results (Table 2)</h3>
+          <span class="table-protocol-tag" id="table-protocol">2-class diagnostic ECG classification · Subject-independent split</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Quantitative benchmark results table">
+          <table class="data-table">
+            <thead id="results-thead">
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Params</th>
+                <th scope="col">Acc (%)</th>
+                <th scope="col">Prec (%)</th>
+                <th scope="col">Recall (%)</th>
+                <th scope="col">F1 (%)</th>
+                <th scope="col">AUROC (%)</th>
+                <th scope="col">Energy (mJ)</th>
+                <th scope="col">vs. Medformer</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr class="spike-row selected-row"><th scope="row">SpikeMamba-L</th><td>8.63M</td><td>91.72</td><td>93.23</td><td>94.78</td><td>94.00</td><td>94.92</td><td>322.91</td><td>23.4× lower</td></tr>
+              <tr class="spike-row"><th scope="row">SpikeMamba-M</th><td>1.11M</td><td>89.00</td><td>88.83</td><td>95.98</td><td>92.27</td><td>92.73</td><td>46.78</td><td>161.7× lower</td></tr>
+              <tr class="spike-row"><th scope="row">SpikeMamba-T</th><td>75.3K</td><td>80.34</td><td>80.61</td><td>93.84</td><td>86.72</td><td>84.35</td><td>4.69</td><td>1613.0× lower</td></tr>
+              <tr><th scope="row">Medformer</th><td>6.00M</td><td>83.50</td><td>85.19</td><td>77.11</td><td>79.18</td><td>92.81</td><td>7564.93</td><td>1.0× (Ref)</td></tr>
+              <tr><th scope="row">iTransformer</th><td>1.08M</td><td>83.89</td><td>88.25</td><td>76.39</td><td>79.06</td><td>91.18</td><td>51.51</td><td>146.9× lower</td></tr>
+              <tr><th scope="row">Reformer</th><td>778K</td><td>77.96</td><td>81.72</td><td>68.20</td><td>69.65</td><td>91.13</td><td>3866.06</td><td>2.0× lower</td></tr>
+              <tr><th scope="row">MTST</th><td>2.60M</td><td>76.59</td><td>79.88</td><td>66.31</td><td>67.38</td><td>86.86</td><td>8803.84</td><td>1.2× higher</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="table-footnote">
+        <strong>Experimental notes:</strong> Values correspond directly to Tables 2 and 3 of the MICCAI 2026 camera-ready paper (10-run bootstrap resampling, where bold indicates the best value per column). Click any table row or scatter point to inspect exact deltas. Energy values are analytical estimates under Horowitz’s 45 nm CMOS operation model (<span class="math"><i>E</i><sub><span class="rm">MAC</span></sub> = 4.6 <span class="rm">pJ</span></span>, <span class="math"><i>E</i><sub><span class="rm">AC</span></sub> = 0.9 <span class="rm">pJ</span></span>) rather than physical silicon measurements, and hardware validation on the FPGA-prototyped MindCore accelerator is ongoing.
+      </p>
+
+      <div class="benchmarks-spec-grid" aria-label="Benchmark dataset specifications">
+        <div class="dataset-spec-card">
+          <span class="dataset-modality ecg">ECG · 2-Class</span>
+          <h3>PTB</h3>
+          <p>14,552 recordings · 12 leads at 500 Hz · Myocardial infarction vs. healthy control · Subject-independent.</p>
+        </div>
+        <div class="dataset-spec-card">
+          <span class="dataset-modality ecg">ECG · 5-Class</span>
+          <h3>PTB-XL</h3>
+          <p>21,799 recordings · 12 leads at 500 Hz · NORM, MI, STTC, CD, HYP superclasses · Subject-independent.</p>
+        </div>
+        <div class="dataset-spec-card">
+          <span class="dataset-modality eeg">EEG · 3-Class</span>
+          <h3>ADFTD</h3>
+          <p>19 scalp channels (10–20 system) at 256 Hz · Alzheimer’s, frontotemporal dementia, healthy · Subject-independent.</p>
+        </div>
+        <div class="dataset-spec-card">
+          <span class="dataset-modality eeg">EEG · 2-Class</span>
+          <h3>CHB-MIT</h3>
+          <p>969 hours continuous EEG · 24 subjects, 198 seizures, 18 bipolar channels at 256 Hz · Pre-ictal seizure prediction.</p>
+        </div>
+        <div class="dataset-spec-card">
+          <span class="dataset-modality ecg">ECG · 5-Class</span>
+          <h3>MIT-BIH</h3>
+          <p>5-class heartbeat arrhythmia classification (N, S, V, F, Q) · Segment-level 6:2:2 split.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SPARSITY & ENERGY ANALYSIS (TABLE 1) ==================== -->
+    <section class="content-section container-wide reveal" id="sparsity" aria-labelledby="sparsity-heading">
+      <div class="section-header">
+        <h2 id="sparsity-heading">Spike Sparsity &amp; 45 nm CMOS Operation Breakdown</h2>
+        <p class="section-subtitle">Empirical test-set firing rates and FLOP decomposition from Table 1 of the paper.</p>
+      </div>
+
+      <div class="energy-formula-card">
+        <div class="energy-formula-eq">
+          <img class="eq-svg-energy" src="../../assets/figures/eq-energy.svg" alt="E_SpikeMamba = E_MAC * FL_{Input+MLP} + E_AC * R_eff * FL_Spike, R_eff = R * G">
+        </div>
+        <div class="energy-formula-notes">
+          At 45 nm CMOS, a 32-bit FP multiply-accumulate costs <strong>4.6 pJ</strong> whereas a binary spike accumulation costs <strong>0.9 pJ</strong> (5.1× lower per op). Because 96.2–99.7% of SpikeMamba’s operations reside in <span class="math"><span class="rm">FL</span><sub><span class="rm">Spike</span></sub></span> and fire at only <span class="math"><i>R</i> ≈ 12.4–15.9%</span>, ~84–88% of spike-pathway additions are skipped outright.
+        </div>
+      </div>
+
+      <div class="sparsity-grid">
+        <div class="sparsity-bars-card">
+          <h3>Empirical Firing Sparsity Across Scales</h3>
+          <p>Teal bars denote active spike emissions, and gray tracks denote silent zero-skipped operations.</p>
+          <div id="sparsity-svg-host"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3>Operation Breakdown (Table 1)</h3>
+            <span class="table-protocol-tag">MAC vs. Spike AC FLOPs (Millions)</span>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Operation breakdown table">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dataset · Scale</th>
+                  <th scope="col">SFR (%)</th>
+                  <th scope="col"><span class="math"><span class="rm">FL</span><sub><span class="rm">Input+MLP</span></sub></span> (M)</th>
+                  <th scope="col"><span class="math"><span class="rm">FL</span><sub><span class="rm">Spike</span></sub></span> (M)</th>
+                  <th scope="col">Spike Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ADFTD · Large</th><td>12.37%</td><td>38.8</td><td>10,821.3</td><td class="best-val">99.64%</td></tr>
+                <tr><th scope="row">ADFTD · Medium</th><td>13.67%</td><td>14.1</td><td>1,363.1</td><td>98.97%</td></tr>
+                <tr><th scope="row">ADFTD · Tiny</th><td>12.71%</td><td>3.5</td><td>89.1</td><td>96.19%</td></tr>
+                <tr><th scope="row">PTB · Large</th><td>13.16%</td><td>24.7</td><td>8,454.1</td><td class="best-val">99.71%</td></tr>
+                <tr><th scope="row">PTB · Medium</th><td>13.41%</td><td>8.2</td><td>1,065.0</td><td>99.23%</td></tr>
+                <tr><th scope="row">PTB · Tiny</th><td>14.09%</td><td>2.1</td><td>69.6</td><td>97.13%</td></tr>
+                <tr><th scope="row">PTB-XL · Large</th><td>12.81%</td><td>24.7</td><td>8,454.1</td><td class="best-val">99.71%</td></tr>
+                <tr><th scope="row">PTB-XL · Medium</th><td>12.98%</td><td>8.2</td><td>1,065.0</td><td>99.23%</td></tr>
+                <tr><th scope="row">PTB-XL · Tiny</th><td>15.89%</td><td>2.1</td><td>69.6</td><td>97.13%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CITATION ==================== -->
+    <section class="content-section container-wide reveal" id="citation" aria-labelledby="citation-heading">
+      <div class="section-header">
+        <h2 id="citation-heading">Citation &amp; Resources</h2>
+      </div>
+
+      <div class="citation-grid">
+        <div class="prose-block">
+          <p>
+            If SpikeMamba or our spike-domain state space formulation is useful in your work, please cite our MICCAI 2026 paper. PyTorch training, energy profiling scripts, and model definitions are available in the public repository.
+          </p>
+          <div class="pub-links">
+            <a class="btn btn-sm btn-primary" href="https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf" target="_blank" rel="noopener noreferrer">MICCAI 2026 Paper ↗</a>
+            <a class="btn btn-sm" href="https://github.com/Brain-Inspired-Computing-Lab/SpikeMamba" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            <a class="btn btn-sm" href="../../assets/documents/SpikeMamba-poster.pdf" target="_blank" rel="noopener noreferrer">Poster PDF ↗</a>
+            <a class="btn btn-sm" href="../../assets/documents/SpikeMamba.bib" download>Download .bib ↓</a>
+          </div>
+        </div>
+
+        <div class="citation-box">
+          <div class="citation-toolbar">
+            <span>BibTeX</span>
+            <div class="citation-actions">
+              <span class="copy-feedback" role="status" aria-live="polite"></span>
+              <button class="inline-copy-btn" type="button" data-copy-target="bibtex-code">Copy BibTeX</button>
+            </div>
+          </div>
+          <pre><code id="bibtex-code">@inproceedings{lee2026spikemamba,
+  title     = {SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling},
+  author    = {Lee, Si Yong and Lee, Ryangjin and Park, Hawon and Kim, Yoora and Kang, Byungkon and Yang, Yoon Seok},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  year      = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer container"><span>© 2026 Si Yong Lee</span><span>SpikeMamba · MICCAI 2026</span><a href="#main">Back to top ↑</a></footer>
-  <dialog class="figure-dialog" aria-labelledby="figure-dialog-title"><div class="dialog-top"><h2 id="figure-dialog-title">Research figure</h2><button class="dialog-close" aria-label="Close enlarged figure">Close ×</button></div><div class="dialog-image-wrap"><img src="../../assets/figures/spikemamba-architecture.svg" alt=""></div><p class="dialog-caption"></p><a class="text-link dialog-download" download href="../../assets/figures/spikemamba-architecture.svg">Download SVG ↓</a></dialog>
+
+  <footer class="site-footer">
+    <div class="container-wide footer-inner">
+      <span>© 2026 Si Yong Lee · Brain-Inspired Computing Lab, Stony Brook University</span>
+      <div class="footer-links">
+        <a href="../../">← Si Yong Lee Homepage</a>
+        <a href="mailto:siyong.lee@stonybrook.edu">siyong.lee@stonybrook.edu</a>
+        <a href="#main">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="dialog-top">
+      <h2 id="figure-dialog-title">SpikeMamba Technical Figure</h2>
+      <button class="dialog-close" type="button" aria-label="Close figure preview">Close ×</button>
+    </div>
+    <div class="dialog-image-wrap">
+      <img src="../../assets/figures/spikemamba-arch-redesign.svg" alt="">
+    </div>
+    <div class="dialog-footer">
+      <p class="dialog-caption"></p>
+      <a class="dialog-download" download href="../../assets/figures/spikemamba-arch-redesign.svg">Download Vector SVG ↓</a>
+    </div>
+  </dialog>
 </body>
 </html>

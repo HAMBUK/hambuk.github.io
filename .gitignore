@@ -1,5 +1,6 @@
-qa/*.png
-qa/*.json
+qa/
+scripts/
+README.md
 __pycache__/
 *.pyc
 .DS_Store
