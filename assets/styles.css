@@ -1039,6 +1039,20 @@ html.js-enabled .reveal-delay-3 { transition-delay: 0.21s; }
   font-size: 0.875rem;
 }
 
+.btn-muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-subtle);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: default;
+}
+
 /* ==========================================================================
    Education, Research & Industry Experience
    ========================================================================== */
@@ -2646,7 +2660,8 @@ body.dialog-open {
   }
 
   .btn,
-  .btn-sm {
+  .btn-sm,
+  .btn-muted {
     padding: 6px 11px;
     font-size: 0.79rem;
     border-radius: 6px;

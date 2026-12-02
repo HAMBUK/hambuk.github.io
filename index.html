@@ -167,7 +167,34 @@
       </div>
 
       <div class="publications-stack">
-        <!-- 1. SpikeMamba (MICCAI 2026 - Featured) -->
+        <!-- 1. Firefly (AAAI 2027 - Latest Featured) -->
+        <article class="pub-card featured-pub reveal" data-status="published">
+          <button class="pub-thumb" type="button" data-zoom="assets/figures/firefly-architecture.svg" data-caption="Firefly architecture: binary residual stream connecting four identical multiplier-free spiking state-space blocks with gated soft-reset dynamics." aria-label="Enlarge architecture figure for Firefly">
+            <img src="assets/figures/firefly-architecture.svg" width="498" height="163" loading="lazy" alt="Firefly multiplier-free spiking state-space model architecture.">
+            <span class="thumb-caption-bar">
+              <span>Enlarge Architecture Figure</span>
+              <span aria-hidden="true">⊕</span>
+            </span>
+          </button>
+          <div>
+            <div class="pub-meta">
+              <span class="badge badge-venue">Accepted to AAAI 2027</span>
+              <span class="pub-topic">Main technical track, 13.2% acceptance rate · First Author</span>
+            </div>
+            <h3 class="pub-title">Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment</h3>
+            <p class="pub-authors">
+              <strong>Si Yong Lee</strong>, Hawon Park, Ryangjin Lee, Yoon Seok Yang
+            </p>
+            <p class="pub-summary">
+              Introduces a multiplier-free spiking state-space pipeline whose schedule-invariant core and parallel input-projected gate bridge parallel GPU training with bit-exact channel-parallel execution (8.38× speedup) on an FPGA-prototyped neuromorphic SoC.
+            </p>
+            <div class="pub-links">
+              <span class="btn-muted">Project page, paper, and code coming soon</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. SpikeMamba (MICCAI 2026 - Featured) -->
         <article class="pub-card featured-pub reveal" data-status="published">
           <a class="pub-thumb" href="projects/spikemamba/" aria-label="Open SpikeMamba project page">
             <img src="assets/figures/spikemamba-arch-redesign.svg" width="1198" height="591" loading="lazy" alt="SpikeMamba architecture diagram showing residual backbone, temporal spike encoder, LIF selective recurrence, and state-dependent gate.">
@@ -197,30 +224,6 @@
               <a class="btn btn-sm" href="assets/documents/SpikeMamba-poster.pdf" target="_blank" rel="noopener noreferrer">Poster ↗</a>
               <a class="btn btn-sm" href="assets/documents/SpikeMamba.bib" download>BibTeX ↓</a>
             </div>
-          </div>
-        </article>
-
-        <!-- 2. Firefly (AAAI 2027) -->
-        <article class="pub-card with-thumb reveal" data-status="published">
-          <button class="pub-thumb" type="button" data-zoom="assets/figures/firefly-architecture.svg" data-caption="Firefly architecture: binary residual stream connecting four identical multiplier-free spiking state-space blocks with gated soft-reset dynamics." aria-label="Enlarge architecture figure for Firefly">
-            <img src="assets/figures/firefly-architecture.svg" width="498" height="163" loading="lazy" alt="Firefly multiplier-free spiking state-space model architecture.">
-            <span class="thumb-caption-bar">
-              <span>Enlarge Figure</span>
-              <span aria-hidden="true">⊕</span>
-            </span>
-          </button>
-          <div>
-            <div class="pub-meta">
-              <span class="badge badge-venue">AAAI 2027</span>
-              <span class="pub-topic">Main technical track, 13.2% acceptance rate · First Author · On-Device Neuromorphic Computing</span>
-            </div>
-            <h3 class="pub-title">Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment</h3>
-            <p class="pub-authors">
-              <strong>Si Yong Lee</strong>, Hawon Park, Ryangjin Lee, Yoon Seok Yang
-            </p>
-            <p class="pub-summary">
-              Introduces a multiplier-free spiking state-space pipeline whose schedule-invariant core and parallel input-projected gate bridge parallel GPU training with bit-exact channel-parallel execution (8.38× speedup) on an FPGA-prototyped neuromorphic SoC.
-            </p>
           </div>
         </article>
 
