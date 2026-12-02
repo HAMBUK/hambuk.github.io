@@ -160,9 +160,9 @@
       </div>
 
       <div class="filter-bar reveal" role="group" aria-label="Filter publications by status">
-        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span>8</span></button>
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span>7</span></button>
         <button class="filter-button" type="button" data-filter="published" aria-pressed="false">Published &amp; Accepted <span>5</span></button>
-        <button class="filter-button" type="button" data-filter="review" aria-pressed="false">Under Review / Revision <span>3</span></button>
+        <button class="filter-button" type="button" data-filter="review" aria-pressed="false">Under Review <span>2</span></button>
         <span class="filter-status sr-only" role="status" aria-live="polite"></span>
       </div>
 
@@ -224,7 +224,19 @@
           </div>
         </article>
 
-        <!-- 3. Pay at the Event (Under review) -->
+        <!-- 3. Suppress at the Event's Own Time (Under review) -->
+        <article class="pub-card reveal" data-status="review">
+          <div class="pub-meta">
+            <span class="badge badge-review">Under Review</span>
+            <span class="pub-topic">Event-Based Vision</span>
+          </div>
+          <h3 class="pub-title">Suppress at the Event’s Own Time: Per-Event Motion Suppression for Event Cameras with Continuous-Time State-Space Models</h3>
+          <p class="pub-authors">
+            <strong>Si Yong Lee</strong>, Zhaozheng Yin, Yoon Seok Yang
+          </p>
+        </article>
+
+        <!-- 4. Pay at the Event (Under review) -->
         <article class="pub-card with-thumb reveal" data-status="review">
           <button class="pub-thumb" type="button" data-zoom="assets/figures/event-recurrence.svg" data-caption="Pay at the Event: Event-conditioned recurrent state tracking (FLINT block architecture) with fixed-size associative memory." aria-label="Enlarge architecture figure for Pay at the Event">
             <img src="assets/figures/event-recurrence.svg" width="1200" height="658" loading="lazy" alt="FLINT event-conditioned recurrent state tracking architecture.">
@@ -272,7 +284,7 @@
           </p>
         </article>
 
-        <!-- 6. MindCore (IEEE MCSoC 2025) -->
+        <!-- 7. MindCore (IEEE MCSoC 2025) -->
         <article class="pub-card reveal" data-status="published">
           <div class="pub-meta">
             <span class="badge badge-venue">IEEE MCSoC 2025</span>
@@ -281,30 +293,6 @@
           <h3 class="pub-title">MindCore: Spike-Driven Programmable Accelerator for On-Device Neuromorphic Computing</h3>
           <p class="pub-authors">
             H. Park, <strong>Si Yong Lee</strong>, R. Lee, Y. Kim, Yoon Seok Yang
-          </p>
-        </article>
-
-        <!-- 7. Adaptive Population-Encoded SNN (Under revision) -->
-        <article class="pub-card reveal" data-status="review">
-          <div class="pub-meta">
-            <span class="badge badge-review">Under Revision</span>
-            <span class="pub-topic">Neuromorphic Medical Imaging</span>
-          </div>
-          <h3 class="pub-title">Adaptive Population-Encoded Spiking Neural Networks on a Neuromorphic Processor for Chest CT Classification</h3>
-          <p class="pub-authors">
-            <strong>Si Yong Lee</strong>, B. Kang, Yoon Seok Yang
-          </p>
-        </article>
-
-        <!-- 8. Low-Power Bio-Signal SNN (Under revision) -->
-        <article class="pub-card reveal" data-status="review">
-          <div class="pub-meta">
-            <span class="badge badge-review">Under Revision</span>
-            <span class="pub-topic">Biomedical Signal Processing</span>
-          </div>
-          <h3 class="pub-title">A Low-Power, Real-Time, and Noise-Resilient Spiking Neural Network for Bio-Signal Classification on a Neuromorphic Processor</h3>
-          <p class="pub-authors">
-            <strong>Si Yong Lee*</strong>, Y. Kim*, Yoon Seok Yang <span class="equal-note">(* Equal contribution)</span>
           </p>
         </article>
       </div>
