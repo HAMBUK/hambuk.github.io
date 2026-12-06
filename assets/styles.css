@@ -1485,6 +1485,109 @@ html.js-enabled .reveal-delay-3 { transition-delay: 0.21s; }
   gap: 20px;
 }
 
+.method-cards.method-cards-2col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Live Hardware Demo Video Card */
+.demo-video-card {
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-video-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.demo-video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.demo-video-specs {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.demo-video-frame {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0B1220;
+}
+
+.demo-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  background: #0B1220;
+}
+
+.benchmarks-spec-grid.benchmarks-spec-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ablation-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ablation-grid > * {
+  min-width: 0;
+}
+
+.ablation-grid .figure-card {
+  margin-top: 0;
+}
+
+.ablation-grid .table-card {
+  margin-top: 0;
+}
+
+.paper-actions .btn-muted {
+  padding: 9px 14px;
+  font-size: 0.9rem;
+}
+
+.hw-bars-card {
+  margin-top: 28px;
+}
+
+.hw-svg-host {
+  margin-top: 16px;
+}
+
+.hw-svg-host svg {
+  max-width: 780px;
+}
+
 .method-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2252,12 +2355,15 @@ body.dialog-open {
   .energy-formula-card,
   .explorer-grid,
   .sparsity-grid,
+  .ablation-grid,
   .citation-grid,
-  .method-cards {
+  .method-cards,
+  .method-cards.method-cards-2col {
     grid-template-columns: 1fr;
   }
 
-  .benchmarks-spec-grid {
+  .benchmarks-spec-grid,
+  .benchmarks-spec-grid.benchmarks-spec-grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -2821,10 +2927,39 @@ body.dialog-open {
     padding-left: 17px;
   }
 
-  .figure-card {
+  .figure-card,
+  .demo-video-card {
     margin-top: 20px;
     padding: 12px;
     border-radius: var(--radius-md);
+  }
+
+  .demo-video-header {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .demo-video-badge {
+    font-size: 0.7rem;
+    padding: 3px 9px;
+  }
+
+  .demo-video-specs {
+    font-size: 0.74rem;
+  }
+
+  .benchmarks-spec-grid.benchmarks-spec-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .ablation-grid {
+    margin-top: 18px;
+    gap: 16px;
+  }
+
+  .paper-actions .btn-muted {
+    padding: 7px 11px;
+    font-size: 0.8rem;
   }
 
   .figure-zoom-btn img {
