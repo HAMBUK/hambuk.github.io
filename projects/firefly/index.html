@@ -41,7 +41,7 @@
         Menu <span aria-hidden="true">▾</span>
       </button>
       <nav id="main-nav" class="main-nav" aria-label="Project navigation">
-        <a href="#demo">Demo</a>
+        <a href="#presentation">Talk &amp; Demo</a>
         <a href="#architecture">Method</a>
         <a href="#results">Benchmarks</a>
         <a href="#hardware">FPGA Results</a>
@@ -75,8 +75,9 @@
 
       <div class="paper-actions">
         <a class="btn btn-primary" href="https://github.com/Brain-Inspired-Computing-Lab/Firefly" target="_blank" rel="noopener noreferrer">Source Code (GitHub) ↗</a>
-        <a class="btn btn-crimson" href="#demo">Watch Hardware Demo ↓</a>
-        <a class="btn" href="#citation">BibTeX Citation ↓</a>
+        <a class="btn btn-crimson" href="#presentation">Oral Talk (10:44) ↓</a>
+        <a class="btn" href="#demo">Hardware Demo ↓</a>
+        <a class="btn" href="#citation">BibTeX ↓</a>
         <span class="btn-muted" aria-label="Paper PDF coming soon">Paper (arXiv / AAAI 2027 Coming Soon)</span>
       </div>
 
@@ -102,6 +103,33 @@
           <p class="metric-desc">73.1K parameters (11–110× smaller than Transformers), matching or exceeding FP32 (87.18%) at 80.7 mJ FPGA dynamic energy.</p>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== ORAL PRESENTATION VIDEO ==================== -->
+    <section class="content-section container-wide reveal" id="presentation" aria-labelledby="presentation-heading">
+      <div class="section-header">
+        <h2 id="presentation-heading">Paper Presentation Video (AAAI 2027)</h2>
+        <p class="section-subtitle">Full narrated walkthrough covering motivation, architecture, mathematical formulation, ablations, and live FPGA results.</p>
+      </div>
+
+      <figure class="demo-video-card">
+        <div class="demo-video-header">
+          <span class="demo-video-badge demo-video-badge-oral">Narrated Oral Presentation · AAAI 2027</span>
+          <span class="demo-video-specs">10:44 · 1080p HD · Full Method, Benchmarks &amp; On-Device Verification</span>
+        </div>
+        <div class="demo-video-frame">
+          <video controls playsinline preload="metadata" poster="../../assets/media/firefly-oral-poster.jpg" aria-label="Firefly AAAI 2027 narrated oral presentation video">
+            <source src="../../assets/media/firefly-oral-presentation.mp4" type="video/mp4">
+            Your browser does not support embedded HTML5 video. You can <a href="../../assets/media/firefly-oral-presentation.mp4" download>download the presentation MP4</a> directly.
+          </video>
+        </div>
+        <figcaption class="figure-caption">
+          <span><strong>AAAI 2027 Paper Walkthrough.</strong> Complete narrated presentation of Firefly, explaining the binary residual backbone, parallel input-projected gating, schedule-invariant <span class="math"><i>K</i> = 2</span> soft-reset dynamics, two-term additive power-of-two shift-and-add arithmetic, and bit-exact 3-PE channel-parallel deployment on our FPGA-prototyped MindCore SoC.</span>
+          <div class="figure-dl-links">
+            <a href="../../assets/media/firefly-oral-presentation.mp4" download>Download MP4 ↓</a>
+          </div>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- ==================== LIVE HARDWARE DEMO ==================== -->
@@ -515,6 +543,7 @@
           <div class="pub-links">
             <a class="btn btn-sm btn-primary" href="https://github.com/Brain-Inspired-Computing-Lab/Firefly" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
             <a class="btn btn-sm" href="../../assets/documents/Firefly.bib" download>Download .bib ↓</a>
+            <a class="btn btn-sm" href="../../assets/media/firefly-oral-presentation.mp4" download>Oral Talk MP4 ↓</a>
             <a class="btn btn-sm" href="../../assets/media/firefly-hardware-demo.mp4" download>Hardware Demo MP4 ↓</a>
             <span class="btn-muted">Paper PDF (arXiv / AAAI 2027 Coming Soon)</span>
           </div>

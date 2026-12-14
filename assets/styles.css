@@ -1524,6 +1524,12 @@ html.js-enabled .reveal-delay-3 { transition-delay: 0.21s; }
   text-transform: uppercase;
 }
 
+.demo-video-badge.demo-video-badge-oral {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E3A5F;
+}
+
 .demo-video-specs {
   font-family: var(--font-mono);
   font-size: 0.82rem;
