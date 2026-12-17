@@ -127,6 +127,10 @@
       <ul class="news-list">
         <li class="news-item">
           <span class="news-date">Dec 2026</span>
+          <span class="news-text"><strong>Pay at the Event</strong> (Event-Conditioned Recurrent State Tracking and Associative Recall) accepted to <strong>ICLR 2027</strong>.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Dec 2026</span>
           <span class="news-text"><strong>Firefly</strong> (Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment) accepted to <strong>AAAI 2027</strong> (Main technical track, 13.2% acceptance rate). <a class="news-link" href="projects/firefly/">Project page →</a></span>
         </li>
         <li class="news-item">
@@ -161,13 +165,41 @@
 
       <div class="filter-bar reveal" role="group" aria-label="Filter publications by status">
         <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span>7</span></button>
-        <button class="filter-button" type="button" data-filter="published" aria-pressed="false">Published &amp; Accepted <span>5</span></button>
-        <button class="filter-button" type="button" data-filter="review" aria-pressed="false">Under Review <span>2</span></button>
+        <button class="filter-button" type="button" data-filter="published" aria-pressed="false">Published &amp; Accepted <span>6</span></button>
+        <button class="filter-button" type="button" data-filter="review" aria-pressed="false">Under Review <span>1</span></button>
         <span class="filter-status sr-only" role="status" aria-live="polite"></span>
       </div>
 
       <div class="publications-stack">
-        <!-- 1. Firefly (AAAI 2027 - Latest Featured) -->
+        <!-- 1. Pay at the Event (ICLR 2027 - Latest Featured) -->
+        <article class="pub-card featured-pub reveal" data-status="published">
+          <button class="pub-thumb" type="button" data-zoom="assets/figures/event-recurrence.svg" data-caption="Pay at the Event: Event-conditioned recurrent state tracking (FLINT block architecture) with fixed-size associative memory (EGAM)." aria-label="Enlarge architecture figure for Pay at the Event">
+            <img src="assets/figures/event-recurrence.svg" width="1200" height="658" loading="lazy" alt="FLINT event-conditioned recurrent state tracking architecture.">
+            <span class="thumb-caption-bar">
+              <span>FLINT + EGAM Block Architecture</span>
+              <span aria-hidden="true">⊕</span>
+            </span>
+          </button>
+          <div>
+            <div class="pub-meta">
+              <span class="badge badge-venue">Accepted to ICLR 2027</span>
+              <span class="pub-topic">First Author · Event-Conditioned Sequence Modeling</span>
+            </div>
+            <h3 class="pub-title">Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall</h3>
+            <p class="pub-authors">
+              <strong>Si Yong Lee</strong>, Ryangjin Lee, Yoon Seok Yang
+            </p>
+            <p class="pub-summary">
+              Separates state-transition work from associative storage by pairing FLINT (per-token diagonal carry plus gated Householder transitions at selected events) with EGAM (fixed-size binary-addressed associative memory and two-term shift-add projections), cutting mixer MACs by 43% on FineWeb-Edu and matching Mamba2 perplexity on WikiText-103 with ~80% fewer mixer MACs.
+            </p>
+            <div class="pub-links">
+              <a class="btn btn-sm" href="assets/documents/PayAtTheEvent.bib" download>BibTeX ↓</a>
+              <span class="btn-muted">Paper &amp; code coming soon</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Firefly (AAAI 2027 - Featured) -->
         <article class="pub-card featured-pub reveal" data-status="published">
           <a class="pub-thumb" href="projects/firefly/" aria-label="Open Firefly project page">
             <img src="assets/figures/firefly-architecture.svg" width="498" height="163" loading="lazy" alt="Firefly multiplier-free spiking state-space model architecture.">
@@ -232,7 +264,7 @@
           </div>
         </article>
 
-        <!-- 3. Suppress at the Event's Own Time (Under review) -->
+        <!-- 4. Suppress at the Event's Own Time (Under review) -->
         <article class="pub-card reveal" data-status="review">
           <div class="pub-meta">
             <span class="badge badge-review">Under Review</span>
@@ -244,31 +276,7 @@
           </p>
         </article>
 
-        <!-- 4. Pay at the Event (Under review) -->
-        <article class="pub-card with-thumb reveal" data-status="review">
-          <button class="pub-thumb" type="button" data-zoom="assets/figures/event-recurrence.svg" data-caption="Pay at the Event: Event-conditioned recurrent state tracking (FLINT block architecture) with fixed-size associative memory." aria-label="Enlarge architecture figure for Pay at the Event">
-            <img src="assets/figures/event-recurrence.svg" width="1200" height="658" loading="lazy" alt="FLINT event-conditioned recurrent state tracking architecture.">
-            <span class="thumb-caption-bar">
-              <span>Enlarge Figure</span>
-              <span aria-hidden="true">⊕</span>
-            </span>
-          </button>
-          <div>
-            <div class="pub-meta">
-              <span class="badge badge-review">Under Review</span>
-              <span class="pub-topic">Sequence Modeling</span>
-            </div>
-            <h3 class="pub-title">Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall</h3>
-            <p class="pub-authors">
-              <strong>Si Yong Lee</strong>, R. Lee, Yoon Seok Yang
-            </p>
-            <p class="pub-summary">
-              Concentrates non-trivial state-transition computation at detected informative events while maintaining fixed-size associative memory for long-horizon state tracking and recall.
-            </p>
-          </div>
-        </article>
-
-        <!-- 4. TFST (ICONIP 2026) -->
+        <!-- 5. TFST (ICONIP 2026) -->
         <article class="pub-card reveal" data-status="published">
           <div class="pub-meta">
             <span class="badge badge-accepted">ICONIP 2026</span>
