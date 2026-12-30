@@ -1,44 +1,479 @@
 <!doctype html>
-<html lang="en" class="dark" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
-    />
-    <meta
-      name="description"
-      content="Si Yong Lee, Ph.D. Student in Computer Science at Stony Brook University researching efficient sequence models, spiking neural networks, and neuromorphic computing."
-    />
-    <meta name="theme-color" content="#0A0B0E" />
-    <meta property="og:title" content="Si Yong Lee · Stony Brook University" />
-    <meta
-      property="og:description"
-      content="Ph.D. student in Computer Science researching event-driven state-space models, spiking neural networks, and neuromorphic computing."
-    />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <link
-      rel="preload"
-      href="/assets/fonts/inter-variable.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/fonts/editorial-regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <style>@font-face{font-family:Inter;src:url(/assets/fonts/inter-variable.woff2)format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:Editorial Serif;src:url(/assets/fonts/editorial-regular.woff2)format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:Editorial Serif;src:url(/assets/fonts/editorial-italic.woff2)format("woff2");font-weight:400;font-style:italic;font-display:swap}</style>
-    <title>Si Yong Lee · Stony Brook University</title>
-    <script type="module" crossorigin src="/assets/index-BYekMHu1.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Du-pNDTF.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <meta
+    name="description"
+    content="Si Yong Lee · Ph.D. Student in Computer Science at Stony Brook University (Brain-Inspired Computing Lab). Research on efficient neural architectures, event-driven sequence models, LLM optimization, and neuromorphic hardware co-design."
+  />
+  <title>Si Yong Lee</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar" aria-label="Primary navigation">
+      <a class="brand" href="#top">Si Yong Lee</a>
+      <nav class="nav">
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Background</a>
+        <a href="assets/documents/Si-Yong-Lee-CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">dark</button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ==================== INTRO / BIO ==================== -->
+      <section class="intro" aria-label="About">
+        <div class="intro-text">
+          <h1>Si Yong Lee</h1>
+          <p class="affiliation">
+            Ph.D. Student in Computer Science ·
+            <a href="https://www.stonybrook.edu/" target="_blank" rel="noopener noreferrer">Stony Brook University</a>
+            <br />
+            <a href="https://sites.google.com/view/suny-bcl/home" target="_blank" rel="noopener noreferrer">Brain-Inspired Computing Lab</a>
+            · Advised by Prof. Yoon Seok Yang
+          </p>
+
+          <p class="links-row">
+            <a href="mailto:siyong.lee@stonybrook.edu">Email</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="assets/documents/Si-Yong-Lee-CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="https://scholar.google.com/citations?user=OUzcQvAAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="https://github.com/Brain-Inspired-Computing-Lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="https://www.linkedin.com/in/si-yong-lee-689a241b1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+
+          <p class="bio">
+            I am a Ph.D. student in Computer Science at Stony Brook University, advised by Prof. Yoon Seok Yang in the Brain-Inspired Computing Lab. I am also Co-Founder and Principal Software Engineer at <a href="https://mindsyn.net/" target="_blank" rel="noopener noreferrer">MindSyn</a>. Before joining Stony Brook, I earned an M.S. in Computer Science and Engineering from Chungnam National University (advised by Prof. Hyungshin Kim) and a B.S. from Jeonbuk National University.
+          </p>
+
+          <p class="bio">
+            My research focuses on efficient neural architectures and algorithm-hardware co-design. Dense models spend floating-point multiply-accumulates uniformly across every token, pixel, and layer, which limits both long-context scaling and edge deployment. I build event-driven sequence models and integer pipelines that allocate computation in proportion to input activity, verified bit-exact on programmable FPGA and neuromorphic SoC hardware.
+          </p>
+
+          <div class="interests">
+            <p class="interests-label">Research directions</p>
+            <ul>
+              <li>Event-driven and spiking sequence architectures (state-space models and constant-size associative memory)</li>
+              <li>Transformer architectures, residual connectivity, and matrix-structured optimization for large language models</li>
+              <li>Event-based vision and on-device neuromorphic perception</li>
+              <li>Physically grounded event-sensor simulation and world modeling</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="portrait-wrap">
+          <picture>
+            <source srcset="assets/photos/si-yong-lee-900.webp" type="image/webp" />
+            <img
+              src="assets/photos/si-yong-lee.jpg"
+              alt="Portrait of Si Yong Lee"
+              width="560"
+              height="672"
+              class="portrait"
+            />
+          </picture>
+          <figcaption class="email-note">siyong.lee [at] stonybrook.edu</figcaption>
+        </figure>
+      </section>
+
+      <!-- ==================== NEWS ==================== -->
+      <section class="section" id="news" aria-labelledby="news-heading">
+        <div class="section-head">
+          <h2 id="news-heading">News</h2>
+        </div>
+        <ul class="news-list">
+          <li>
+            <span class="date">Dec 2026</span>
+            <span>
+              <strong>Pay at the Event</strong> accepted to <strong>ICLR 2027</strong>.
+              <a href="https://arxiv.org/abs/2612.38664" target="_blank" rel="noopener noreferrer">arXiv</a>,
+              <a href="https://brain-inspired-computing-lab.github.io/FLINT-EGAM/" target="_blank" rel="noopener noreferrer">project page</a>, and
+              <a href="https://github.com/Brain-Inspired-Computing-Lab/FLINT-EGAM" target="_blank" rel="noopener noreferrer">code</a> are live.
+            </span>
+          </li>
+          <li>
+            <span class="date">Dec 2026</span>
+            <span>
+              <strong>Firefly</strong> accepted to <strong>AAAI 2027</strong> (Main Technical Track).
+              <a href="https://arxiv.org/abs/2612.36394" target="_blank" rel="noopener noreferrer">arXiv</a>,
+              <a href="https://brain-inspired-computing-lab.github.io/Firefly/" target="_blank" rel="noopener noreferrer">project page</a>, and
+              <a href="https://github.com/Brain-Inspired-Computing-Lab/Firefly" target="_blank" rel="noopener noreferrer">code</a> are live.
+            </span>
+          </li>
+          <li>
+            <span class="date">Nov 2026</span>
+            <span><strong>TFST</strong> presented at <strong>ICONIP 2026</strong> in Melbourne.</span>
+          </li>
+          <li>
+            <span class="date">Sep 2026</span>
+            <span>
+              <strong>SpikeMamba</strong> presented at <strong>MICCAI 2026</strong> in Strasbourg.
+              <a href="https://brain-inspired-computing-lab.github.io/SpikeMamba/" target="_blank" rel="noopener noreferrer">Project page</a>.
+            </span>
+          </li>
+          <li>
+            <span class="date">May 2026</span>
+            <span>
+              Co-founded <a href="https://mindsyn.net/" target="_blank" rel="noopener noreferrer"><strong>MindSyn Co., Ltd</strong></a> as Principal Software Engineer.
+            </span>
+          </li>
+          <li>
+            <span class="date">2026</span>
+            <span>
+              <strong>Sigma-Delta Spiking YOLO</strong> published in
+              <a href="https://ieeexplore.ieee.org/document/11357912/" target="_blank" rel="noopener noreferrer">IEEE Access</a>.
+            </span>
+          </li>
+          <li>
+            <span class="date">2025</span>
+            <span>
+              <strong>MindCore</strong> published at
+              <a href="https://doi.org/10.1109/MCSoC67473.2025.00058" target="_blank" rel="noopener noreferrer">IEEE MCSoC 2025</a>.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ==================== PUBLICATIONS ==================== -->
+      <section class="section" id="publications" aria-labelledby="pub-heading">
+        <div class="section-head">
+          <h2 id="pub-heading">Publications</h2>
+          <div class="filter-tabs" role="tablist" aria-label="Filter publications">
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All (7)</button>
+            <button type="button" class="filter-tab" data-filter="selected" aria-pressed="false">Selected (3)</button>
+          </div>
+        </div>
+
+        <ol class="pub-list">
+          <!-- 1. ICLR 2027 -->
+          <li class="pub-item pub-item--featured" data-selected="true">
+            <a
+              class="pub-thumb"
+              href="https://brain-inspired-computing-lab.github.io/FLINT-EGAM/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Pay at the Event project page"
+            >
+              <img
+                src="assets/figures/event-recurrence.svg"
+                alt="FLINT and EGAM event-conditioned recurrent architecture diagram"
+                width="1200"
+                height="658"
+                loading="lazy"
+              />
+            </a>
+            <div class="pub-body">
+              <div class="pub-title">
+                <a href="https://brain-inspired-computing-lab.github.io/FLINT-EGAM/" target="_blank" rel="noopener noreferrer">
+                  Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall
+                </a>
+              </div>
+              <div class="pub-authors">
+                <strong>Si Yong Lee</strong>, Ryangjin Lee, Yoon Seok Yang
+              </div>
+              <div class="pub-venue">
+                <em>International Conference on Learning Representations (ICLR)</em>, 2027
+                <span class="badge">Accepted</span>
+              </div>
+              <p class="pub-summary">
+                Pairs per-token diagonal carry and event-conditioned Householder transitions (FLINT) with fixed-size, shift-add associative memory (EGAM). Cuts FineWeb-Edu mixer MACs by 43.0% at retained perplexity and runs at 0.14–0.34× baseline mixer cycles on an FPGA-prototyped RV32 core.
+              </p>
+              <div class="pub-links">
+                <a href="https://brain-inspired-computing-lab.github.io/FLINT-EGAM/" target="_blank" rel="noopener noreferrer">project</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="https://arxiv.org/abs/2612.38664" target="_blank" rel="noopener noreferrer">arXiv</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="https://github.com/Brain-Inspired-Computing-Lab/FLINT-EGAM" target="_blank" rel="noopener noreferrer">code</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <button type="button" class="link-btn" data-bib-toggle="bib-iclr2027" aria-expanded="false">bibtex</button>
+              </div>
+              <div class="bib-panel" id="bib-iclr2027" hidden>
+                <div class="bib-actions">
+                  <button type="button" class="bib-copy" data-copy-target="bib-code-iclr2027">Copy</button>
+                  <a href="assets/documents/PayAtTheEvent.bib" download>Download .bib</a>
+                </div>
+                <pre id="bib-code-iclr2027">@inproceedings{lee2027pay,
+  title         = {Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall},
+  author        = {Lee, Si Yong and Lee, Ryangjin and Yang, Yoon Seok},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2027},
+  eprint        = {2612.38664},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.38664}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 2. AAAI 2027 -->
+          <li class="pub-item pub-item--featured" data-selected="true">
+            <a
+              class="pub-thumb"
+              href="https://brain-inspired-computing-lab.github.io/Firefly/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Firefly project page"
+            >
+              <img
+                src="assets/figures/firefly-architecture.svg"
+                alt="Firefly multiplier-free spiking state-space model architecture diagram"
+                width="498"
+                height="163"
+                loading="lazy"
+              />
+            </a>
+            <div class="pub-body">
+              <div class="pub-title">
+                <a href="https://brain-inspired-computing-lab.github.io/Firefly/" target="_blank" rel="noopener noreferrer">
+                  Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment
+                </a>
+              </div>
+              <div class="pub-authors">
+                <strong>Si Yong Lee</strong>, Hawon Park, Ryangjin Lee, Yoon Seok Yang
+              </div>
+              <div class="pub-venue">
+                <em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2027
+                <span class="badge">Accepted · Main Track</span>
+              </div>
+              <p class="pub-summary">
+                A schedule-invariant spiking state-space model with a parallel input-projected gate and two-term shift-add arithmetic. Runs bit-exact and multiplier-free across three cores on an FPGA-prototyped neuromorphic SoC with an 8.38× speedup.
+              </p>
+              <div class="pub-links">
+                <a href="https://brain-inspired-computing-lab.github.io/Firefly/" target="_blank" rel="noopener noreferrer">project</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="https://arxiv.org/abs/2612.36394" target="_blank" rel="noopener noreferrer">arXiv</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="https://github.com/Brain-Inspired-Computing-Lab/Firefly" target="_blank" rel="noopener noreferrer">code</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <button type="button" class="link-btn" data-bib-toggle="bib-aaai2027" aria-expanded="false">bibtex</button>
+              </div>
+              <div class="bib-panel" id="bib-aaai2027" hidden>
+                <div class="bib-actions">
+                  <button type="button" class="bib-copy" data-copy-target="bib-code-aaai2027">Copy</button>
+                  <a href="assets/documents/Firefly.bib" download>Download .bib</a>
+                </div>
+                <pre id="bib-code-aaai2027">@inproceedings{lee2027firefly,
+  title         = {Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment},
+  author        = {Lee, Si Yong and Park, Hawon and Lee, Ryangjin and Yang, Yoon Seok},
+  booktitle     = {Proceedings of the 41st Annual AAAI Conference on Artificial Intelligence (AAAI)},
+  year          = {2027},
+  eprint        = {2612.36394},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.36394}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 3. MICCAI 2026 -->
+          <li class="pub-item pub-item--featured" data-selected="true">
+            <a
+              class="pub-thumb"
+              href="https://brain-inspired-computing-lab.github.io/SpikeMamba/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open SpikeMamba project page"
+            >
+              <img
+                src="assets/figures/spikemamba-arch-redesign.svg"
+                alt="SpikeMamba spike-driven state space model architecture diagram"
+                width="1198"
+                height="591"
+                loading="lazy"
+              />
+            </a>
+            <div class="pub-body">
+              <div class="pub-title">
+                <a href="https://brain-inspired-computing-lab.github.io/SpikeMamba/" target="_blank" rel="noopener noreferrer">
+                  SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling
+                </a>
+              </div>
+              <div class="pub-authors">
+                <strong>Si Yong Lee</strong>, Ryangjin Lee, Hawon Park, Yoora Kim, Byungkon Kang, Yoon Seok Yang
+              </div>
+              <div class="pub-venue">
+                <em>Medical Image Computing and Computer Assisted Intervention (MICCAI)</em>, 2026
+              </div>
+              <p class="pub-summary">
+                Reformulates selective state-space recurrence with Leaky Integrate-and-Fire membrane dynamics and state-dependent gating. Converts over 96% of FLOPs into sparse binary accumulations (12–16% firing rate) across five ECG and EEG benchmarks.
+              </p>
+              <div class="pub-links">
+                <a href="https://brain-inspired-computing-lab.github.io/SpikeMamba/" target="_blank" rel="noopener noreferrer">project</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf" target="_blank" rel="noopener noreferrer">pdf</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="https://github.com/Brain-Inspired-Computing-Lab/SpikeMamba" target="_blank" rel="noopener noreferrer">code</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a href="assets/documents/SpikeMamba-poster.pdf" target="_blank" rel="noopener noreferrer">poster</a>
+                <span class="sep" aria-hidden="true">/</span>
+                <button type="button" class="link-btn" data-bib-toggle="bib-miccai2026" aria-expanded="false">bibtex</button>
+              </div>
+              <div class="bib-panel" id="bib-miccai2026" hidden>
+                <div class="bib-actions">
+                  <button type="button" class="bib-copy" data-copy-target="bib-code-miccai2026">Copy</button>
+                  <a href="assets/documents/SpikeMamba.bib" download>Download .bib</a>
+                </div>
+                <pre id="bib-code-miccai2026">@inproceedings{lee2026spikemamba,
+  title     = {SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling},
+  author    = {Lee, Si Yong and Lee, Ryangjin and Park, Hawon and Kim, Yoora and Kang, Byungkon and Yang, Yoon Seok},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  year      = {2026}
+}</pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4. Under Review -->
+          <li class="pub-item" data-selected="false">
+            <div class="pub-body">
+              <div class="pub-title">
+                Suppress at the Event’s Own Time: Per-Event Motion Suppression for Event Cameras with Continuous-Time State-Space Models
+              </div>
+              <div class="pub-authors">
+                <strong>Si Yong Lee</strong>, Zhaozheng Yin, Yoon Seok Yang
+              </div>
+              <div class="pub-venue">
+                <em>Under Review</em>
+              </div>
+            </div>
+          </li>
+
+          <!-- 5. ICONIP 2026 -->
+          <li class="pub-item" data-selected="false">
+            <div class="pub-body">
+              <div class="pub-title">
+                TFST: A Hardware-Aware Spiking Transformer for On-Device Biomedical Time-Series Inference
+              </div>
+              <div class="pub-authors">
+                Ryangjin Lee, Hawon Park, <strong>Si Yong Lee</strong>, Yoora Kim, Yoon Seok Yang
+              </div>
+              <div class="pub-venue">
+                <em>International Conference on Neural Information Processing (ICONIP)</em>, 2026
+              </div>
+            </div>
+          </li>
+
+          <!-- 6. IEEE Access 2026 -->
+          <li class="pub-item" data-selected="false">
+            <div class="pub-body">
+              <div class="pub-title">
+                <a href="https://ieeexplore.ieee.org/document/11357912/" target="_blank" rel="noopener noreferrer">
+                  Advanced Training Algorithms in Sigma-Delta Spiking YOLO for Energy-Efficient Object Detection on Neuromorphic Hardware
+                </a>
+              </div>
+              <div class="pub-authors">
+                D. Kim, G. Kim, M. Kim, <strong>Si Yong Lee</strong>, Yoon Seok Yang
+              </div>
+              <div class="pub-venue">
+                <em>IEEE Access</em>, 2026
+              </div>
+              <div class="pub-links">
+                <a href="https://ieeexplore.ieee.org/document/11357912/" target="_blank" rel="noopener noreferrer">IEEE Xplore</a>
+              </div>
+            </div>
+          </li>
+
+          <!-- 7. IEEE MCSoC 2025 -->
+          <li class="pub-item" data-selected="false">
+            <div class="pub-body">
+              <div class="pub-title">
+                <a href="https://doi.org/10.1109/MCSoC67473.2025.00058" target="_blank" rel="noopener noreferrer">
+                  MindCore: Spike-Driven Programmable Accelerator for On-Device Neuromorphic Computing
+                </a>
+              </div>
+              <div class="pub-authors">
+                Hawon Park, <strong>Si Yong Lee</strong>, Ryangjin Lee, Yoora Kim, Yoon Seok Yang
+              </div>
+              <div class="pub-venue">
+                <em>IEEE International Symposium on Embedded Multicore/Many-core Systems-on-Chip (MCSoC)</em>, 2025
+              </div>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1109/MCSoC67473.2025.00058" target="_blank" rel="noopener noreferrer">IEEE Xplore</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ==================== BACKGROUND ==================== -->
+      <section class="section" id="background" aria-labelledby="bg-heading">
+        <div class="section-head">
+          <h2 id="bg-heading">Background</h2>
+        </div>
+
+        <h3 class="subhead">Education</h3>
+        <ul class="cv-list">
+          <li>
+            <span class="cv-date">2024 – Present</span>
+            <span>
+              <strong>Stony Brook University</strong>, Ph.D. in Computer Science
+              <span class="muted">· Advisor: Prof. Yoon Seok Yang</span>
+            </span>
+          </li>
+          <li>
+            <span class="cv-date">2022 – 2024</span>
+            <span>
+              <strong>Chungnam National University</strong>, M.S. in Computer Science and Engineering
+              <span class="muted">· Advisor: Prof. Hyungshin Kim</span>
+            </span>
+          </li>
+          <li>
+            <span class="cv-date">2018 – 2022</span>
+            <span>
+              <strong>Jeonbuk National University</strong>, B.S. in Environmental Biotechnology
+            </span>
+          </li>
+        </ul>
+
+        <h3 class="subhead">Experience &amp; Teaching</h3>
+        <ul class="cv-list">
+          <li>
+            <span class="cv-date">2026 – Present</span>
+            <span>
+              <a href="https://mindsyn.net/" target="_blank" rel="noopener noreferrer"><strong>MindSyn Co., Ltd</strong></a>, Co-Founder &amp; Principal Software Engineer
+            </span>
+          </li>
+          <li>
+            <span class="cv-date">2024 – Present</span>
+            <span>
+              <strong>Brain-Inspired Computing Lab</strong>, Graduate Research Assistant
+            </span>
+          </li>
+          <li>
+            <span class="cv-date">Fall 2025</span>
+            <span>
+              <strong>Stony Brook University</strong>, Graduate Teaching Assistant
+              <span class="muted">· CSE 320 (Systems Fundamentals II) &amp; CSE 416 (Software Engineering)</span>
+            </span>
+          </li>
+          <li>
+            <span class="cv-date">2022 – 2024</span>
+            <span>
+              <strong>iJoon Co., Ltd</strong>, Software &amp; AI Engineer
+            </span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Si Yong Lee · Brain-Inspired Computing Lab, Stony Brook University</span>
+      <span>Updated Dec 2026</span>
+    </footer>
+  </div>
+</body>
 </html>
