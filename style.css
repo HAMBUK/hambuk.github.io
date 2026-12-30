@@ -166,6 +166,15 @@ a:focus-visible {
   line-height: 1.6;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
+.affil-sep {
+  margin: 0 4px;
+  color: var(--muted);
+}
+
 .sep {
   margin: 0 7px;
   color: var(--muted);
@@ -577,6 +586,36 @@ a:focus-visible {
     margin-top: 0;
   }
 
+  .affiliation {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .affiliation br {
+    display: none;
+  }
+
+  .affiliation .affil-sep {
+    display: none;
+  }
+
+  .affiliation .nowrap {
+    display: block;
+  }
+
+  .links-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 6px;
+    font-size: 15.5px;
+  }
+
+  .links-row .sep {
+    display: none;
+  }
+
   .portrait {
     width: 176px;
     height: 211px;
@@ -596,7 +635,7 @@ a:focus-visible {
 
   .pub-thumb {
     width: 100%;
-    max-width: 340px;
+    max-width: 100%;
   }
 }
 
