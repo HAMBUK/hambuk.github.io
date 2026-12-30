@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <meta
+    name="description"
+    content="Publications by Si Yong Lee · Brain-Inspired Computing Lab, Stony Brook University."
+  />
+  <title>publications | Si Yong Lee</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a class="nav-brand" href="../">Si Yong Lee</a>
+        <button
+          type="button"
+          class="nav-toggler"
+          id="nav-toggler"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <ul class="nav-list" id="nav-menu">
+          <li><a class="nav-link" href="../">about</a></li>
+          <li><a class="nav-link is-active" href="./" aria-current="page">publications</a></li>
+          <li><a class="nav-link" href="../assets/documents/Si-Yong-Lee-CV.pdf" target="_blank" rel="noopener noreferrer">cv</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <article class="post">
+      <header class="post-header">
+        <h1 class="post-title">publications</h1>
+        <p class="post-description">
+          Peer-reviewed papers and manuscripts in reverse chronological order. See also
+          <a class="nowrap" href="https://scholar.google.com/citations?user=OUzcQvAAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+        </p>
+      </header>
+
+      <!-- ==================== 2027 ==================== -->
+      <section class="year-group" aria-labelledby="year-2027">
+        <h2 class="year-heading" id="year-2027">2027</h2>
+        <ol class="bibliography">
+          <li class="bib-entry">
+            <div class="pub-title">Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall</div>
+            <div class="pub-author">
+              <span class="self-author">Si Yong Lee</span>, Ryangjin Lee, Yoon Seok Yang
+            </div>
+            <div class="pub-periodical">
+              <em>International Conference on Learning Representations (ICLR), 2027</em>
+            </div>
+            <div class="pub-buttons">
+              <button type="button" class="btn-outline" data-toggle="abs-iclr2027" aria-expanded="false">Abs</button>
+              <a class="btn-outline" href="https://arxiv.org/abs/2612.38664" target="_blank" rel="noopener noreferrer">Paper</a>
+              <a class="btn-outline" href="https://brain-inspired-computing-lab.github.io/FLINT-EGAM/" target="_blank" rel="noopener noreferrer">Project</a>
+              <a class="btn-outline" href="https://github.com/Brain-Inspired-Computing-Lab/FLINT-EGAM" target="_blank" rel="noopener noreferrer">Code</a>
+              <button type="button" class="btn-outline" data-toggle="bib-iclr2027" aria-expanded="false">BibTeX</button>
+            </div>
+            <div class="hidden-box" id="abs-iclr2027" hidden>
+              <p>
+                We introduce an event-conditioned recurrent block that separates state-transition work from associative storage. FLINT maintains a low-cost diagonal carry at every token while applying gated Householder transitions only at selected events. EGAM adds fixed-size, binary-addressed associative memory with two-term shift-add projections. On FineWeb-Edu, two-term APoT cuts mixer MACs by 43.0% at retained perplexity, and on an FPGA-prototyped RV32 core the combined mixer runs at <span class="nowrap">0.14–0.34×</span> baseline mixer cycles per token.
+              </p>
+            </div>
+            <div class="hidden-box bib-box" id="bib-iclr2027" hidden>
+              <div class="bib-bar">
+                <button type="button" class="copy-btn" data-copy="code-iclr2027">Copy</button>
+                <a href="../assets/documents/PayAtTheEvent.bib" download>Download .bib</a>
+              </div>
+              <pre id="code-iclr2027">@inproceedings{lee2027pay,
+  title         = {Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall},
+  author        = {Lee, Si Yong and Lee, Ryangjin and Yang, Yoon Seok},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2027},
+  eprint        = {2612.38664},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.38664}
+}</pre>
+            </div>
+          </li>
+
+          <li class="bib-entry">
+            <div class="pub-title">Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment</div>
+            <div class="pub-author">
+              <span class="self-author">Si Yong Lee</span>, Hawon Park, Ryangjin Lee, Yoon Seok Yang
+            </div>
+            <div class="pub-periodical">
+              <em>Proceedings of the 41st Annual AAAI Conference on Artificial Intelligence (AAAI), 2027 · Main Technical Track</em>
+            </div>
+            <div class="pub-buttons">
+              <button type="button" class="btn-outline" data-toggle="abs-aaai2027" aria-expanded="false">Abs</button>
+              <a class="btn-outline" href="https://arxiv.org/abs/2612.36394" target="_blank" rel="noopener noreferrer">Paper</a>
+              <a class="btn-outline" href="https://brain-inspired-computing-lab.github.io/Firefly/" target="_blank" rel="noopener noreferrer">Project</a>
+              <a class="btn-outline" href="https://github.com/Brain-Inspired-Computing-Lab/Firefly" target="_blank" rel="noopener noreferrer">Code</a>
+              <button type="button" class="btn-outline" data-toggle="bib-aaai2027" aria-expanded="false">BibTeX</button>
+            </div>
+            <div class="hidden-box" id="abs-aaai2027" hidden>
+              <p>
+                Firefly is a spike-driven state-space model deployed as a multiplier-free integer pipeline, verified bit-exact on an FPGA-prototyped neuromorphic SoC. A schedule-invariant fixed-point recurrence aligns parallel GPU training with sequential inference, while an input-projected gate enables channel-parallel execution across three cores with an 8.38× speedup and zero multipliers inside the spike core.
+              </p>
+            </div>
+            <div class="hidden-box bib-box" id="bib-aaai2027" hidden>
+              <div class="bib-bar">
+                <button type="button" class="copy-btn" data-copy="code-aaai2027">Copy</button>
+                <a href="../assets/documents/Firefly.bib" download>Download .bib</a>
+              </div>
+              <pre id="code-aaai2027">@inproceedings{lee2027firefly,
+  title         = {Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment},
+  author        = {Lee, Si Yong and Park, Hawon and Lee, Ryangjin and Yang, Yoon Seok},
+  booktitle     = {Proceedings of the 41st Annual AAAI Conference on Artificial Intelligence (AAAI)},
+  year          = {2027},
+  eprint        = {2612.36394},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.36394}
+}</pre>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ==================== 2026 ==================== -->
+      <section class="year-group" aria-labelledby="year-2026">
+        <h2 class="year-heading" id="year-2026">2026</h2>
+        <ol class="bibliography">
+          <li class="bib-entry">
+            <div class="pub-title">SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling</div>
+            <div class="pub-author">
+              <span class="self-author">Si Yong Lee</span>, Ryangjin Lee, Hawon Park, Yoora Kim, Byungkon Kang, Yoon Seok Yang
+            </div>
+            <div class="pub-periodical">
+              <em>Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</em>
+            </div>
+            <div class="pub-buttons">
+              <button type="button" class="btn-outline" data-toggle="abs-miccai2026" aria-expanded="false">Abs</button>
+              <a class="btn-outline" href="https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
+              <a class="btn-outline" href="https://brain-inspired-computing-lab.github.io/SpikeMamba/" target="_blank" rel="noopener noreferrer">Project</a>
+              <a class="btn-outline" href="https://github.com/Brain-Inspired-Computing-Lab/SpikeMamba" target="_blank" rel="noopener noreferrer">Code</a>
+              <a class="btn-outline" href="../assets/documents/SpikeMamba-poster.pdf" target="_blank" rel="noopener noreferrer">Poster</a>
+              <button type="button" class="btn-outline" data-toggle="bib-miccai2026" aria-expanded="false">BibTeX</button>
+            </div>
+            <div class="hidden-box" id="abs-miccai2026" hidden>
+              <p>
+                SpikeMamba reformulates selective state-space recurrence through Leaky Integrate-and-Fire membrane dynamics and state-dependent gating. The model converts over 96% of FLOPs into sparse binary accumulations (<span class="nowrap">12–16%</span> firing rate), reducing estimated energy by over 30× compared with dense Transformer baselines across five ECG and EEG benchmarks.
+              </p>
+            </div>
+            <div class="hidden-box bib-box" id="bib-miccai2026" hidden>
+              <div class="bib-bar">
+                <button type="button" class="copy-btn" data-copy="code-miccai2026">Copy</button>
+                <a href="../assets/documents/SpikeMamba.bib" download>Download .bib</a>
+              </div>
+              <pre id="code-miccai2026">@inproceedings{lee2026spikemamba,
+  title     = {SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling},
+  author    = {Lee, Si Yong and Lee, Ryangjin and Park, Hawon and Kim, Yoora and Kang, Byungkon and Yang, Yoon Seok},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  year      = {2026}
+}</pre>
+            </div>
+          </li>
+
+          <li class="bib-entry">
+            <div class="pub-title">TFST: A Hardware-Aware Spiking Transformer for On-Device Biomedical Time-Series Inference</div>
+            <div class="pub-author">
+              Ryangjin Lee, Hawon Park, <span class="self-author">Si Yong Lee</span>, Yoora Kim, Yoon Seok Yang
+            </div>
+            <div class="pub-periodical">
+              <em>International Conference on Neural Information Processing (ICONIP), 2026</em>
+            </div>
+          </li>
+
+          <li class="bib-entry">
+            <div class="pub-title">Advanced Training Algorithms in Sigma-Delta Spiking YOLO for Energy-Efficient Object Detection on Neuromorphic Hardware</div>
+            <div class="pub-author">
+              D. Kim, G. Kim, M. Kim, <span class="self-author">Si Yong Lee</span>, Yoon Seok Yang
+            </div>
+            <div class="pub-periodical">
+              <em>IEEE Access, 2026</em>
+            </div>
+            <div class="pub-buttons">
+              <a class="btn-outline" href="https://ieeexplore.ieee.org/document/11357912/" target="_blank" rel="noopener noreferrer">Paper</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ==================== 2025 ==================== -->
+      <section class="year-group" aria-labelledby="year-2025">
+        <h2 class="year-heading" id="year-2025">2025</h2>
+        <ol class="bibliography">
+          <li class="bib-entry">
+            <div class="pub-title">MindCore: Spike-Driven Programmable Accelerator for On-Device Neuromorphic Computing</div>
+            <div class="pub-author">
+              Hawon Park, <span class="self-author">Si Yong Lee</span>, Ryangjin Lee, Yoora Kim, Yoon Seok Yang
+            </div>
+            <div class="pub-periodical">
+              <em>IEEE International Symposium on Embedded Multicore/Many-core Systems-on-Chip (MCSoC), 2025</em>
+            </div>
+            <div class="pub-buttons">
+              <a class="btn-outline" href="https://doi.org/10.1109/MCSoC67473.2025.00058" target="_blank" rel="noopener noreferrer">Paper</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ==================== UNDER REVIEW ==================== -->
+      <section class="year-group" aria-labelledby="year-review">
+        <h2 class="year-heading" id="year-review">under review</h2>
+        <ol class="bibliography">
+          <li class="bib-entry">
+            <div class="pub-title">Suppress at the Event’s Own Time: Per-Event Motion Suppression for Event Cameras with Continuous-Time State-Space Models</div>
+            <div class="pub-author">
+              <span class="self-author">Si Yong Lee</span>, Zhaozheng Yin, Yoon Seok Yang
+            </div>
+            <div class="pub-periodical">
+              <em>Under Review</em>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      © Copyright 2026 Si Yong Lee. Hosted by GitHub Pages. Last updated: December 30, 2026.
+    </div>
+  </footer>
+</body>
+</html>

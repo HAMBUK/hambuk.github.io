@@ -1,63 +1,51 @@
 (function () {
   "use strict";
 
-  // Theme toggle (light default, in-memory only)
-  var themeBtn = document.getElementById("theme-toggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
-        document.documentElement.removeAttribute("data-theme");
-        themeBtn.textContent = "dark";
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        themeBtn.textContent = "light";
-      }
+  // Mobile navigation toggle
+  var toggler = document.getElementById("nav-toggler");
+  var menu = document.getElementById("nav-menu");
+  if (toggler && menu) {
+    toggler.addEventListener("click", function () {
+      var willOpen = !menu.classList.contains("is-open");
+      menu.classList.toggle("is-open", willOpen);
+      toggler.setAttribute("aria-expanded", willOpen ? "true" : "false");
     });
   }
 
-  // Publication filter (All / Selected)
-  var filterTabs = document.querySelectorAll(".filter-tab");
-  var pubItems = document.querySelectorAll(".pub-item");
-  filterTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      var mode = tab.getAttribute("data-filter");
-      filterTabs.forEach(function (btn) {
-        var active = btn === tab;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-      pubItems.forEach(function (item) {
-        if (mode === "selected") {
-          item.hidden = item.getAttribute("data-selected") !== "true";
-        } else {
-          item.hidden = false;
-        }
-      });
-    });
-  });
+  // Reading progress bar below navbar
+  var bar = document.getElementById("progress-bar");
+  function updateProgress() {
+    if (!bar) return;
+    var doc = document.documentElement;
+    var maxScroll = doc.scrollHeight - window.innerHeight;
+    var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+    bar.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  updateProgress();
 
-  // BibTeX panel toggles
-  var bibButtons = document.querySelectorAll("[data-bib-toggle]");
-  bibButtons.forEach(function (btn) {
+  // Abstract and BibTeX toggles
+  var toggles = document.querySelectorAll("[data-toggle]");
+  toggles.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var targetId = btn.getAttribute("data-bib-toggle");
-      if (!targetId) return;
-      var panel = document.getElementById(targetId);
-      if (!panel) return;
-      var willOpen = panel.hidden;
-      panel.hidden = !willOpen;
+      var id = btn.getAttribute("data-toggle");
+      if (!id) return;
+      var box = document.getElementById(id);
+      if (!box) return;
+      var willOpen = box.hidden;
+      box.hidden = !willOpen;
       btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
     });
   });
 
   // BibTeX clipboard copy
-  var copyButtons = document.querySelectorAll("[data-copy-target]");
-  copyButtons.forEach(function (btn) {
+  var copies = document.querySelectorAll("[data-copy]");
+  copies.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var codeId = btn.getAttribute("data-copy-target");
-      if (!codeId) return;
-      var pre = document.getElementById(codeId);
+      var id = btn.getAttribute("data-copy");
+      if (!id) return;
+      var pre = document.getElementById(id);
       if (!pre || !navigator.clipboard) return;
       navigator.clipboard.writeText(pre.textContent || "").then(function () {
         btn.textContent = "Copied";
